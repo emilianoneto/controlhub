@@ -173,4 +173,43 @@ public function update(int $id, array $data): bool
     ]);
 }
 
+public function countAll(): int
+{
+    $sql = "
+        SELECT COUNT(*) AS total
+        FROM equipments
+    ";
+
+    $statement =
+        $this->connection->query($sql);
+
+    $result =
+        $statement->fetch(PDO::FETCH_ASSOC);
+
+    return (int) $result['total'];
+}
+
+public function countByStatus(
+    string $status
+): int
+{
+    $sql = "
+        SELECT COUNT(*) AS total
+        FROM equipments
+        WHERE status = :status
+    ";
+
+    $statement =
+        $this->connection->prepare($sql);
+
+    $statement->execute([
+        ':status' => $status
+    ]);
+
+    $result =
+        $statement->fetch(PDO::FETCH_ASSOC);
+
+    return (int) $result['total'];
+}
+
 }

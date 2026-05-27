@@ -83,5 +83,22 @@ class UserRepository
 
     return $user ?: null;
 }
+
+public function countAll(): int
+{
+    $sql = "
+        SELECT COUNT(*) AS total
+        FROM users
+    ";
+
+    $statement =
+        $this->connection->query($sql);
+
+    $result =
+        $statement->fetch(PDO::FETCH_ASSOC);
+
+    return (int) $result['total'];
+}
+
 }
 

@@ -4,6 +4,8 @@ use App\Core\Router;
 use App\Controllers\HomeController;
 use App\Controllers\AuthController;
 use App\Controllers\EquipmentController;
+use App\Controllers\DashboardController;
+use App\Controllers\AuditController;
 
 $router = new Router();
 
@@ -37,9 +39,9 @@ $router->post('/login', function () {
 
 $router->get('/dashboard', function () {
 
-    $controller = new AuthController();
+    $controller = new DashboardController();
 
-    $controller->dashboard();
+    $controller->index();
 });
 
 $router->get('/logout', function () {
@@ -82,6 +84,14 @@ $router->post('/equipments/update', function () {
     $controller = new EquipmentController();
 
     $controller->update();
+});
+
+$router->get('/audit', function () {
+
+    $controller =
+        new AuditController();
+
+    $controller->index();
 });
 
 $router->dispatch();
