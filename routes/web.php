@@ -3,6 +3,7 @@
 use App\Core\Router;
 use App\Controllers\HomeController;
 use App\Controllers\AuthController;
+use App\Controllers\EquipmentController;
 
 $router = new Router();
 
@@ -46,6 +47,41 @@ $router->get('/logout', function () {
     $controller = new AuthController();
 
     $controller->logout();
+});
+
+$router->get('/equipments', function () {
+
+    $controller = new EquipmentController();
+
+    $controller->index();
+});
+
+$router->post('/equipments', function () {
+
+    $controller = new EquipmentController();
+
+    $controller->store();
+});
+
+$router->post('/equipments/delete', function () {
+
+    $controller = new EquipmentController();
+
+    $controller->destroy();
+});
+
+$router->get('/equipments/edit', function () {
+
+    $controller = new EquipmentController();
+
+    $controller->edit();
+});
+
+$router->post('/equipments/update', function () {
+
+    $controller = new EquipmentController();
+
+    $controller->update();
 });
 
 $router->dispatch();
